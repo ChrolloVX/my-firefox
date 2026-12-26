@@ -89,15 +89,26 @@ function navigate(address) {
 
   let normalized = trimmed;
   if (!/^https?:\/\//i.test(trimmed) && !trimmed.startsWith("firefox://")) {
-    normalized = `https://${trimmed}`;
+    const looksLikeDomain = /^(localhost(:\d+)?|(?:[^\s]+\.)+[^\s]+)(\/.*)?$/i.test(trimmed);
+    normalized = looksLikeDomain
+      ? `https://${trimmed}`
+      : `https://search.brave.com/search?q=${encodeURIComponent(trimmed)}`;
+  }
+
+  if (normalized.startsWith("firefox://")) {
+    addressInput.value = normalized;
+    tabState.get(activeTabId).address = normalized;
+    showStartPage();
+    return;
   }
 
   addressInput.value = normalized;
   tabState.get(activeTabId).address = normalized;
   const tab = tabs.querySelector(".tab.active");
-  tab.querySelector(".tab-title").textContent = normalized === "firefox://" ? "New Tab" : new URL(normalized).hostname.replace(/^www\./, "");
+  tab.querySelector(".tab-title").textContent = new URL(normalized).hostname.replace(/^www\./, "");
   tabState.get(activeTabId).title = tab.querySelector(".tab-title").textContent;
-  normalized === "firefox://" ? showStartPage() : showStatusPage(normalized);
+  showStatusPage(normalized);
+  window.open(normalized, "_blank", "noopener,noreferrer");
 }
 
 addressForm.addEventListener("submit", (event) => {
