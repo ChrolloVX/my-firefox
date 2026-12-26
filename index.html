@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#26272d" />
+    <title>My Firefox</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23ff5f67'/%3E%3Cstop offset='.55' stop-color='%23ff822e'/%3E%3Cstop offset='1' stop-color='%236b50cb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='url(%23g)'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="browser-shell" id="browserShell">
+      <header class="chrome">
+        <nav class="tab-strip" aria-label="Browser tabs">
+          <div class="tabs" id="tabs">
+            <button class="tab active" type="button" data-tab-id="1">
+              <span class="tab-favicon">F</span>
+              <span class="tab-title">New Tab</span>
+              <span class="tab-close" aria-label="Close tab">&times;</span>
+            </button>
+          </div>
+          <button class="new-tab" id="newTab" type="button" aria-label="New tab">+</button>
+        </nav>
+
+        <div class="toolbar">
+          <div class="navigation">
+            <button class="icon-button" id="backButton" type="button" aria-label="Back">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5 8.5 12l7 7" /></svg>
+            </button>
+            <button class="icon-button" id="forwardButton" type="button" aria-label="Forward">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 5 7 7-7 7" /></svg>
+            </button>
+            <button class="icon-button" id="reloadButton" type="button" aria-label="Reload">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.7M20 11V5m0 6h-6" /></svg>
+            </button>
+          </div>
+
+          <form class="address-bar" id="addressForm">
+            <div class="site-indicator" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12v10H6z" /></svg>
+            </div>
+            <input id="addressInput" type="text" value="firefox://" aria-label="Address and search" autocomplete="off" />
+            <button class="bookmark-button" id="bookmarkButton" type="button" aria-label="Bookmark this page" title="Bookmark this page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" /></svg>
+            </button>
+          </form>
+
+          <button class="icon-button library-button" type="button" aria-label="Library">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 5v14M16 5v14" /></svg>
+          </button>
+          <button class="menu-button" id="menuButton" type="button" aria-label="Open application menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </header>
+
+      <section class="page" id="page">
+        <div class="page-background"></div>
+        <section class="start-page" id="startPage">
+          <div class="brand">
+            <div class="fox-mark" aria-label="Firefox-inspired fox mark">
+              <div class="fox-head"></div>
+              <div class="fox-ear left"></div>
+              <div class="fox-ear right"></div>
+            </div>
+            <h1>firefox</h1>
+          </div>
+
+          <form class="search" id="searchForm">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="m16 16 4 4" /></svg>
+            <input id="searchInput" type="search" placeholder="Search with your favorite engine" aria-label="Search" />
+          </form>
+
+          <div class="shortcuts" aria-label="Top sites">
+            <button class="shortcut" type="button" data-url="https://www.google.com">
+              <span class="shortcut-icon google">G</span>
+              <span>Google</span>
+            </button>
+            <button class="shortcut" type="button" data-url="https://github.com">
+              <span class="shortcut-icon github">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.82c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" /></svg>
+              </span>
+              <span>GitHub</span>
+            </button>
+            <button class="shortcut" type="button" data-url="https://www.youtube.com">
+              <span class="shortcut-icon youtube">▶</span>
+              <span>YouTube</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="status-page hidden" id="statusPage">
+          <div class="status-card">
+            <div class="status-icon" id="statusIcon">F</div>
+            <h2 id="statusTitle">Page preview</h2>
+            <p id="statusText"></p>
+            <button type="button" id="returnHome">Return to start page</button>
+          </div>
+        </section>
+      </section>
+
+      <aside class="app-menu hidden" id="appMenu">
+        <button type="button">New Tab <span>Ctrl+T</span></button>
+        <button type="button">New Window <span>Ctrl+N</span></button>
+        <hr />
+        <button type="button">Zoom <span>100%</span></button>
+        <button type="button">Edit <span>Cut / Copy / Paste</span></button>
+        <hr />
+        <button type="button">Library</button>
+        <button type="button">Add-ons and themes</button>
+        <button type="button">Settings</button>
+      </aside>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
